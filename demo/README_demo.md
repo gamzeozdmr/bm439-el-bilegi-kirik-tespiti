@@ -1,7 +1,7 @@
 # Demo arayüzü (web uygulaması)
 
 Bir röntgen görüntüsü yüklenir, model kırık ve eşlik eden bulguları kutu içine alıp Türkçe olarak gösterir.
-Bulgu yoksa "model bir bulgu tespit etmedi" yazar. Ekranda her zaman "tıbbi tanı yerine geçmez" uyarısı vardır.
+Eşiğin üzerinde bulgu yoksa "bulgu işaretlenmedi" yazar ve eşiği düşürmeyi önerir. Ekranda her zaman "tıbbi tanı yerine geçmez" uyarısı vardır.
 
 ## Kurulum ve çalıştırma
 1. Python 3.10 veya üzeri kurulu olmalı.

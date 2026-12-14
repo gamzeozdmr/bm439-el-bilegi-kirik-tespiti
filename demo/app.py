@@ -4,6 +4,7 @@
 Bu bir ders projesidir, tıbbi tanı yerine geçmez.
 """
 import base64
+import traceback
 from html import escape
 from pathlib import Path
 
@@ -55,14 +56,14 @@ def yazi_tipi(boyut):
 
 def rontgen_hazirla(yol, islenmis=False):
     """Eğitimdeki ön işlemin aynısı: yüzde 0,5-99,5 aralığını 8 bite çek, 640 piksele küçült, (CLAHE), JPEG q95.
-    islenmis=True ise görüntü zaten eğitim klasöründen geliyordur, tekrar işlenmez."""
+    islenmis=True ise ve görüntü zaten 8 bitlikse tekrar işlenmez. 16 bitlik dosya, kutu işaretli olsa bile normal ön işlemden geçer."""
     a = cv2.imdecode(np.fromfile(str(yol), dtype=np.uint8), cv2.IMREAD_UNCHANGED)      # 16 bit PNG'ler doğru okunur; np.fromfile Windows'ta Türkçe karakterli yollar için gerekli
     if a is None:
         raise ValueError("Dosya görüntü olarak okunamadı.")
     if a.ndim == 3:
         a = cv2.cvtColor(a[:, :, :3], cv2.COLOR_BGR2GRAY)
-    if islenmis:
-        return a
+    if islenmis and a.dtype == np.uint8:
+        return a            # zaten 8 bitlik, ön işlenmiş görüntü (ör. eğitim klasöründeki jpg): tekrar işlenmez
     a = a.astype(np.float32)
     alt, ust = np.percentile(a, (0.5, 99.5))
     a = np.clip((a - alt) / (ust - alt + 1e-6), 0, 1)
@@ -222,9 +223,14 @@ def analiz(yol, esik, islenmis=False):
     if yol is None:
         return None, kartlar_html(esik), liste_html(esik)
     try:
-        gri = rontgen_hazirla(yol, islenmis)
+        return _analiz_et(yol, esik, islenmis)
     except Exception as hata:
-        return None, kartlar_html(esik), liste_ust() + f'<p class="bos">Görüntü okunamadı: {escape(str(hata))}</p>'
+        traceback.print_exc()                  # ayrıntı konsolda kalır
+        return None, kartlar_html(esik), liste_ust() + f'<p class="bos">Analiz sırasında bir hata oluştu: {escape(str(hata))}</p>'
+
+
+def _analiz_et(yol, esik, islenmis):
+    gri = rontgen_hazirla(yol, islenmis)
     bgr = cv2.cvtColor(gri, cv2.COLOR_GRAY2BGR)
     r = model.predict(bgr, conf=float(esik), iou=0.7, imgsz=HEDEF, verbose=False)[0]
 
@@ -476,7 +482,7 @@ with gr.Blocks(title="El bileği röntgeni bulgu tespiti", analytics_enabled=Fal
                         with gr.Column(min_width=150, elem_classes="alan"):
                             if ORNEK_SECENEK:
                                 ornek = gr.Dropdown(choices=ORNEK_SECENEK, value=None, label="Hazır örnek", interactive=True)
-                            islenmis = gr.Checkbox(value=False, label="Görüntü zaten ön işlenmiş")
+                            islenmis = gr.Checkbox(value=False, label="Görüntü zaten ön işlenmiş (640 piksellik jpg)")
                     esik = gr.Slider(0.05, 0.90, value=VARSAYILAN_ESIK, step=0.01, label="Güven eşiği",
                                      info="Düşürmek yanlış alarmı artırır. Önerilen: 0,27")
                     dugme = gr.Button("Analiz et", variant="primary")

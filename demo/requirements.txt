@@ -1,0 +1,5 @@
+ultralytics==8.4.231
+gradio==6.33.0
+opencv-python-headless
+numpy
+pillow

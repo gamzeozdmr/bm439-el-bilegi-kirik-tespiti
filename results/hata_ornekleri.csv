@@ -1,0 +1,27 @@
+tur,sinif,goruntu,boyut_grubu,alcili,guven,neden_otomatik
+Kaçırılan,fracture,2538_0942613830_01_WRI-R2_M014,orta,False,,yakında tahmin yok (tam kaçırma)
+Kaçırılan,periostealreaction,2453_0824919048_03_WRI-L2_M011,küçük,False,,yakında tahmin yok (tam kaçırma)
+Kaçırılan,metal,5727_0252435546_01_WRI-L1_M007,büyük,True,,yakında tahmin yok (tam kaçırma)
+Kaçırılan,pronatorsign,3308_0311587544_01_WRI-L2_F010,büyük,False,,başka sınıf tahmini üst üste biniyor
+Kaçırılan,softtissue,1114_0937945539_02_WRI-L2_F012,orta,False,,yakında tahmin yok (tam kaçırma)
+Kaçırılan,boneanomaly,4013_0418641434_01_WRI-L2_M013,orta,False,,görüntüde hiç tahmin yok
+Kaçırılan,fracture,1775_0376609755_03_WRI-L1_M014,küçük,False,,başka sınıf tahmini üst üste biniyor
+Kaçırılan,periostealreaction,0033_1100149190_02_WRI-L2_F006,orta,False,,yakında tahmin yok (tam kaçırma)
+Kaçırılan,metal,1471_0864814416_03_WRI-R2_M017,orta,False,,"konum hatası (aynı sınıf, IoU < 0.5)"
+Kaçırılan,pronatorsign,2575_0918356742_01_WRI-L2_M015,büyük,False,,yakında tahmin yok (tam kaçırma)
+Kaçırılan,softtissue,5515_0264287531_02_WRI-L2_M015,büyük,False,,yakında tahmin yok (tam kaçırma)
+Kaçırılan,boneanomaly,5730_0363979493_01_WRI-R1_F014,büyük,False,,görüntüde hiç tahmin yok
+Yanlış alarm,fracture,1381_0283604742_02_WRI-L2_F012,,False,0.33,görüntüde gerçek kutu yok
+Yanlış alarm,periostealreaction,4665_0852853402_01_WRI-R2_M012,,False,0.38,yakında gerçek kutu yok (tam yanlış alarm)
+Yanlış alarm,metal,2734_0348464016_04_WRI-L2_M013,,False,0.39,aynı kutuya ikinci (kopya) tahmin
+Yanlış alarm,pronatorsign,2947_0791741661_01_WRI-L2_M010,,False,0.33,yakında gerçek kutu yok (tam yanlış alarm)
+Yanlış alarm,softtissue,5079_1184250909_02_WRI-L2_F012,,False,0.29,görüntüde gerçek kutu yok
+Yanlış alarm,boneanomaly,1471_0874234277_06_WRI-R1_M017,,False,0.39,"konum hatası (aynı sınıf, IoU < 0.5)"
+Yanlış alarm,fracture,0467_0369674891_01_WRI-R2_F003,,False,0.63,"konum hatası (aynı sınıf, IoU < 0.5)"
+Yanlış alarm,periostealreaction,0553_1240825499_02_WRI-R2_M013,,False,0.37,başka sınıfın kutusuyla üst üste biniyor
+Yanlış alarm,metal,1471_0864814416_03_WRI-R2_M017,,False,0.79,"konum hatası (aynı sınıf, IoU < 0.5)"
+Yanlış alarm,pronatorsign,1748_0920582782_01_WRI-L2_M011,,False,0.35,yakında gerçek kutu yok (tam yanlış alarm)
+Yanlış alarm,softtissue,3648_1199853979_02_WRI-L2_M011,,False,0.28,görüntüde gerçek kutu yok
+Yanlış alarm,boneanomaly,2686_0559366717_06_WRI-R1_F017,,False,0.71,"konum hatası (aynı sınıf, IoU < 0.5)"
+Yanlış sınıf,fracture,3788_1232522739_01_WRI-L2_M014,orta,False,,yanlış sınıf
+Yanlış sınıf,boneanomaly,0363_0770982289_01_WRI-L2_M014,büyük,False,,yanlış sınıf

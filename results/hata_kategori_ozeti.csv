@@ -1,0 +1,8 @@
+kategori,ornek_sayisi
+A. Bulgular aynı bölgede üst üste / çok yakın,3
+B. Kutu konumu ya da boyutu tutmuyor (IoU < 0.5),6
+C. Düşük güvenli tahmin (eşiğe yakın yanlış alarm),6
+"D. Zor ya da nadir bulgu (ince, sınırı belirsiz)",6
+E. Metal/implant ve görüntü koşulu,2
+F. Aynı nesneye ikinci (kopya) tahmin,1
+G. Sınıf karışması (kırık / kemik anomalisi),2

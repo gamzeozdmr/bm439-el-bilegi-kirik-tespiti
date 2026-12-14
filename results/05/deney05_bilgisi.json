@@ -1,0 +1,21 @@
+{
+  "tarih": "2026-12-11T13:29:56",
+  "cihaz": "Tesla T4",
+  "ultralytics": "8.4.231",
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "python": "3.13.16",
+  "modeller": [
+    "D2",
+    "D4"
+  ],
+  "bozulmalar": {
+    "bulanik": "Gauss bulanıklığı, sigma=2 piksel",
+    "gurultu": "Gauss gürültüsü, std=15 (0-255 ölçeğinde)",
+    "dusuk_kontrast": "kontrast yarıya indirildi",
+    "parlak": "parlaklık +50 (aşırı pozlama)",
+    "dusuk_cozunurluk": "çözünürlük yarıya indirilip geri büyütüldü",
+    "jpeg_dusuk": "JPEG kalitesi 20"
+  },
+  "ornek_goruntu": "1654_0391924002_02_WRI-R2_M006"
+}

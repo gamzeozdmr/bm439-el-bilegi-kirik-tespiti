@@ -1,0 +1,6 @@
+path: /tmp/yerel/data_clahe
+train: /kaggle/working/train_D5.txt
+val: images/val
+test: images/test
+nc: 6
+names: ['fracture', 'periostealreaction', 'metal', 'pronatorsign', 'softtissue', 'boneanomaly']

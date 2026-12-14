@@ -1,0 +1,11 @@
+tur,neden,sayi,oran_yuzde
+Kaçırılan (FN),yakında tahmin yok (tam kaçırma),237,35.0
+Kaçırılan (FN),"konum hatası (aynı sınıf, IoU < 0.5)",163,24.0
+Kaçırılan (FN),başka sınıf tahmini üst üste biniyor,144,21.2
+Kaçırılan (FN),görüntüde hiç tahmin yok,130,19.2
+Kaçırılan (FN),yakın kutu başka gerçek kutuya gitmiş,4,0.6
+Yanlış alarm (FP),yakında gerçek kutu yok (tam yanlış alarm),173,29.1
+Yanlış alarm (FP),"konum hatası (aynı sınıf, IoU < 0.5)",173,29.1
+Yanlış alarm (FP),başka sınıfın kutusuyla üst üste biniyor,106,17.8
+Yanlış alarm (FP),görüntüde gerçek kutu yok,84,14.1
+Yanlış alarm (FP),aynı kutuya ikinci (kopya) tahmin,59,9.9

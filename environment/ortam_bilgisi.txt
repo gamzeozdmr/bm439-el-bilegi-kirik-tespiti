@@ -1,0 +1,7 @@
+İşletim sistemi: Linux-6.18.55+-x86_64-with-glibc2.39
+İşlemci: Intel(R) Xeon(R) CPU @ 2.00GHz
+RAM: 32869288 kB
+GPU (ad, bellek, sürücü): Tesla T4, 15360 MiB, 580.178.04 | Tesla T4, 15360 MiB, 580.178.04
+Python: 3.13.16
+PyTorch: 2.11.0+cu130 | CUDA: 13.0 | Ultralytics: 8.4.231
+Kütüphaneler: matplotlib==3.10.0, numpy==2.1.3, opencv-python==4.14.0.94, pandas==2.3.3, pillow==13.0.0, torch==2.11.0+cu130, torchvision==0.26.0+cu130, ultralytics==8.4.231

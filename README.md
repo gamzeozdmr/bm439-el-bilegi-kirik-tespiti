@@ -15,11 +15,12 @@ Bilgisayar Görmesi dersi dönem projesi. Çocuk el bileği röntgenlerinde 6 bu
 ## Klasörler
 | Klasör | İçerik |
 |---|---|
-| `src/` | `01_veri_hazirlik.ipynb` (ayrım ve ön işleme), `02_egitim.ipynb` (eğitim), `03_degerlendirme.ipynb` (test, hata analizi), `04_ornekler_karsilastirma.ipynb` (aynı test görüntülerinde D1/D2/D4 karşılaştırma şekilleri), `05_nmssiz_ve_bozulma.ipynb` (NMS'siz mod ve görüntü bozulması testi), `aciklanabilirlik_eigencam.py` (ısı haritaları), `predict.py` (komut satırı çıkarım) |
+| `src/` | `01_veri_hazirlik.ipynb` (ayrım ve ön işleme), `02_egitim.ipynb` (eğitim), `03_degerlendirme.ipynb` (test, hata analizi), `04_ornekler_karsilastirma.ipynb` (aynı test görüntülerinde D1/D2/D4 karşılaştırma şekilleri), `05_nmssiz_ve_bozulma.ipynb` (NMS'siz mod ve görüntü bozulması testi), `06_rapor_sekilleri.ipynb` (rapordaki veri örnekleri, karşılaştırma ve eğitim eğrisi şekilleri), `aciklanabilirlik_eigencam.py` (ısı haritaları), `predict.py` (komut satırı çıkarım) |
 | `configs/` | Her deney için Ultralytics ayarları (`*_args.yaml`) ve veri yapılandırması (`*_data.yaml`). Bunlar Kaggle koşusunun kaydıdır, içindeki `/kaggle/...` yolları o koşuya aittir; 02 notebook'u bu dosyaları kendi ortamında yeniden üretir |
 | `environment/` | `requirements.txt`, `ortam_bilgisi.txt` (işletim sistemi, GPU, sürümler) |
 | `experiments/` | Her deney için JSON kaydı, `results.csv` ve eğitim grafikleri. `deney_kayit_tablosu.csv` hepsini tek tabloda toplar |
 | `results/` | Test metrikleri, ablation, boyut ve alçı analizi, hata örnekleri ve gerekçeleri, karışıklık matrisi |
+| `results/rapor_sekilleri/` | Rapora giren son şekiller (06 notebook çıktıları, karışıklık matrisi ve mimari şema) |
 | `weights/` | Her deneyin en iyi ağırlığı (`D1_best.pt` ... `D4_s43_best.pt`, her biri yaklaşık 20 MB) |
 | `results/05/` | 05 notebook çıktıları: NMS'li ve NMS'siz karşılaştırma, hız, bozulma testi sonuçları ve şekilleri |
 | `ornekler/` | Küçük çıkarım denemesi için 8 gerçek test röntgeni (3 başarılı, 5 hatalı örnek; `results/ornekler_listesi.csv`) |
@@ -49,7 +50,8 @@ Eğitim ve değerlendirme Kaggle notebook'larında yapıldı (Python 3.13, Tesla
 3. `src/03_degerlendirme.ipynb`: 01 çıktısını, orijinal veri setini ve eğitim çıktılarını ekle, GPU aç, çalıştır. Çıktılar `sonuclar/` klasörüne yazılır.
 4. `src/04_ornekler_karsilastirma.ipynb`: 01 çıktısı, orijinal veri seti ve `02_egitim_D1`, `02_egitim_D2`, `02_egitim_D4` çıktılarını ekle (GPU gerekmez). Karşılaştırma şekillerini ve `ornekler/` klasörünü üretir.
 5. `src/05_nmssiz_ve_bozulma.ipynb`: 01 çıktısı, `02_egitim_D2` ve `02_egitim_D4` çıktılarını ekle, GPU aç. NMS'li ve NMS'siz modu, ayrıca bozulmuş test görüntülerinde başarıyı ölçer (`sonuclar05/`).
-6. Isı haritaları (CPU yeter): `python src/aciklanabilirlik_eigencam.py weights/D4_best.pt ornekler results/aciklanabilirlik_eigencam.png`
+6. `src/06_rapor_sekilleri.ipynb`: 01 çıktısı ile `02_egitim_D1`, `02_egitim_D2` ve `02_egitim_D4` çıktılarını ekle (GPU gerekmez, internet açık). Rapor şekillerini `rapor_sekilleri/` klasörüne yazar.
+7. Isı haritaları (CPU yeter): `python src/aciklanabilirlik_eigencam.py weights/D4_best.pt ornekler results/aciklanabilirlik_eigencam.png`
 
 Notebook'lar `/kaggle/input` altındaki dosyaları otomatik bulur, elle yol yazmak gerekmez. Temiz oturumda baştan sona çalışacak şekilde hazırlandı.
 
@@ -69,6 +71,6 @@ python app.py
 Tarayıcıda yazdırılan adresi açın, röntgen dosyası yükleyin. Demo D4 ağırlığını kullanır (`demo/weights/best.pt`).
 
 ## Dış kaynaklar ve katkı
-- Ultralytics 8.4.231 (YOLO eğitim/değerlendirme kütüphanesi), COCO ile ön eğitilmiş yolov8s.pt ve yolo26s.pt ağırlıkları.
+- Ultralytics 8.4.231 (YOLO eğitim/değerlendirme kütüphanesi; tohum 43 koşturmaları 8.4.233 ile yapıldı), COCO ile ön eğitilmiş yolov8s.pt ve yolo26s.pt ağırlıkları.
 - Bu projenin kod ve metin hazırlığında Claude (Anthropic) yapay zekâ asistanı kullanıldı. Deneylerin çalıştırılması, sonuçların kontrolü ve yorumu proje sahibine aittir.
 - Ayrıntılı kaynakça rapordadır.

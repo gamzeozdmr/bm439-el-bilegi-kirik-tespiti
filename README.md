@@ -2,8 +2,6 @@
 
 Bilgisayar Görmesi dersi dönem projesi. Çocuk el bileği röntgenlerinde 6 bulguyu (kırık, periost reaksiyonu, metal, pronator işareti, yumuşak doku bulgusu, kemik anomalisi) kutu içine alarak bulan bir nesne tespit modeli. Ana karşılaştırma YOLOv8s (temel) ve YOLO26s, üzerine iki iyileştirme: CLAHE ön işlemesi ve sınıf dengeli örnekleme.
 
-> Bu bir ders projesidir. Eğitim amaçlıdır, tıbbi tanı yerine geçmez.
-
 ## Veri
 - Ad: GRAZPEDWRI-DX. Nagy ve ark., Scientific Data 9, 222 (2022), https://doi.org/10.1038/s41597-022-01328-z
 - Lisans: CC BY 4.0. 20.327 görüntü, 6.091 hasta, Graz Tıp Üniversitesi.

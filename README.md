@@ -74,3 +74,5 @@ Tarayıcıda yazdırılan adresi açın, röntgen dosyası yükleyin. Demo D4 a�
 - Ultralytics 8.4.231 (YOLO eğitim/değerlendirme kütüphanesi; tohum 43 koşturmaları 8.4.233 ile yapıldı), COCO ile ön eğitilmiş yolov8s.pt ve yolo26s.pt ağırlıkları.
 - Bu projenin kod ve metin hazırlığında Claude (Anthropic) yapay zekâ asistanı kullanıldı. Deneylerin çalıştırılması, sonuçların kontrolü ve yorumu proje sahibine aittir.
 - Ayrıntılı kaynakça rapordadır.
+## Gösterim videosu
+Demo kaydı (bir başarılı, bir başarısız örnek): https://drive.google.com/drive/folders/1lk8UPdAB7WxvebdJKja80F0XGImsYhxu?usp=sharing 
